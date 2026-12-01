@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--navy:#10243b;--blue:#245b91;--gold:#d8ad58;--bg:#f3f6fa;--ink:#1d2a38;--muted:#64748b;--line:#dce4ed;--white:#fff;--green:#16845b;--red:#b83d48}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#10243b,#1f4c76);color:white;padding:22px max(5vw,20px);box-shadow:0 4px 18px #142b4420}
+.brand{display:flex;align-items:center;gap:14px}.crest{width:46px;height:46px;border:1px solid #ffffff70;border-radius:14px;display:grid;place-items:center;color:#f4d58e;font-weight:800;font-size:20px}.brand h1{font-size:18px;margin:0}.brand p{margin:2px 0 0;color:#d6e2ee;font-size:12px}
+main{max-width:1000px;margin:30px auto;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 28px #18324d0a;margin-bottom:18px}
+h2{font-size:22px;margin:0 0 8px;color:var(--navy)}.sub{color:var(--muted);margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:650;font-size:13px;margin:0 0 6px}input,select,textarea{width:100%;border:1px solid #cbd6e2;border-radius:10px;padding:12px 13px;font:inherit;background:white;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:3px solid #245b9120;border-color:var(--blue)}
+button{border:0;border-radius:10px;background:var(--blue);color:white;padding:12px 18px;font:700 14px inherit;cursor:pointer}button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#e9eff6;color:#18324d}.danger{background:#a83442}.gold{color:#f0d28e}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.exam{border:1px solid var(--line);padding:16px;border-radius:13px;margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}.exam strong{display:block}.pill{font-size:11px;border-radius:99px;padding:4px 9px;background:#e9f1f8;color:#245b91;font-weight:700}
+.question{padding:18px 0;border-bottom:1px solid var(--line)}.question-image{display:block;max-width:100%;width:auto;max-height:260px;object-fit:contain;margin:10px 0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px}.question:last-child{border:0}.qtitle{font-weight:700;margin-bottom:12px}.option{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer}.option input{width:auto;margin-top:4px}.timer{position:sticky;top:8px;background:#fff7e7;color:#754e08;border:1px solid #f0dba9;padding:10px 14px;border-radius:12px;font-weight:800;display:inline-block;z-index:2}
+.notice{padding:12px 14px;border-radius:10px;background:#eef5fb;color:#244c70;margin:14px 0}.error{background:#fff0f0;color:#9e3038}.success{background:#eaf7f0;color:#176443}.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button{background:#e9eff6;color:#18324d}.tabs button.active{background:var(--blue);color:white}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:#526579;background:#f7f9fb}.tablewrap{overflow:auto}
+footer{text-align:center;color:#8190a0;font-size:12px;padding:24px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:18px}.exam{align-items:flex-start;flex-direction:column}.brand h1{font-size:16px}}
+
+/* Modern, minimal home page */
+body{background:#f5f7fb}
+header{background:#fff;color:#18324d;padding:15px max(5vw,20px);box-shadow:0 1px 0 #e7edf4}
+header .crest{background:#173f68;color:#f5d58e;border:0;border-radius:13px}
+header .brand p{color:#718096}
+.home-shell{max-width:940px;margin:28px auto 0;padding:0 18px}
+.home-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:218px;padding:34px 38px;border-radius:22px;background:linear-gradient(120deg,#102d4b 0%,#1b527d 62%,#28729a 100%);color:#fff;box-shadow:0 14px 34px #173b5c20}
+.home-hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff20;border-radius:50%;right:105px;top:-170px;box-shadow:0 0 0 34px #ffffff08,0 0 0 68px #ffffff06}
+.hero-copy{position:relative;z-index:1;max-width:570px}
+.eyebrow{display:inline-block;font-size:10px;font-weight:800;letter-spacing:2px;color:#f0d28e;margin-bottom:12px}
+.home-hero h2{font-size:32px;line-height:1.12;letter-spacing:-.8px;color:#fff;margin:0 0 12px}
+.home-hero h2 span{color:#f0d28e}
+.home-hero p{margin:0;color:#dce8f2;font-size:14px;max-width:440px}
+.hero-tags{display:flex;gap:18px;flex-wrap:wrap;margin-top:19px;color:#d5e4ef;font-size:11px;font-weight:650}
+.hero-mark{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:9px;margin-right:18px;color:#d9e7f1;font-size:9px;letter-spacing:1.5px;text-align:center}
+.mark-circle{width:94px;height:94px;border:1px solid #ffffff55;border-radius:28px;display:grid;place-items:center;background:#ffffff10;transform:rotate(-7deg)}
+.mark-circle span{font-size:30px;font-weight:850;color:#f2d38e;transform:rotate(7deg)}
+.identity-panel{margin:18px 0 0;padding:27px 30px;border:1px solid #e7edf4;border-radius:20px;box-shadow:0 10px 30px #18324d08}
+.section-heading{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.step-number{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#eaf2f9;color:#245b91;font-weight:850;font-size:13px}
+.section-heading h2{font-size:19px;margin:0 0 2px}
+.section-heading .sub{font-size:12px;margin:0}
+.identity-panel .grid{gap:18px 16px}
+.identity-panel label{font-size:12px;color:#33465a;margin-bottom:7px}
+.field-hint{font-weight:500;color:#8492a3;font-size:10px;margin-left:4px}
+.identity-panel input,.identity-panel select{border-color:#dce4ed;border-radius:11px;padding:13px 14px;background:#fbfcfe;font-size:14px;transition:border-color .15s,box-shadow .15s}
+.identity-panel input:focus,.identity-panel select:focus{background:#fff;outline:0;border-color:#3979ad;box-shadow:0 0 0 4px #3979ad16}
+.home-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:23px}
+.home-actions button{min-height:46px;border-radius:11px;padding:0 19px}
+.primary-action{background:#1d5c8e;box-shadow:0 5px 12px #1d5c8e25}
+.primary-action span{font-size:18px;margin-left:8px}
+.teacher-action{background:#f0f4f8;color:#29445e}
+.home-footnote{display:flex;gap:8px;align-items:center;color:#8794a3;font-size:11px;padding:15px 4px 25px}
+#examList{margin-top:14px}
+#examList h3{font-size:15px;color:#1b3550}
+#examList .exam{background:#fbfcfe;border-radius:12px}
+#homeMsg .notice,#examList .notice{border-radius:11px}
+@media(max-width:650px){
+ .home-shell{margin-top:16px;padding:0 13px}
+ .home-hero{min-height:0;padding:25px 22px;border-radius:18px}
+ .home-hero h2{font-size:26px}
+ .hero-mark{margin-right:0}
+ .mark-circle{width:66px;height:66px;border-radius:20px}
+ .mark-circle span{font-size:22px}
+ .hero-mark small{font-size:7px}
+ .identity-panel{padding:21px 18px;border-radius:17px}
+ .identity-panel .grid{grid-template-columns:1fr;gap:13px}
+ .home-actions{display:grid;grid-template-columns:1fr}
+ .home-actions button{width:100%}
+}
+@media(max-width:390px){.hero-mark{display:none}.home-hero h2{font-size:24px}}
+
+</style></head>
+<body>
+<header><div class="brand"><div class="crest">DF</div><div><h1>CBT DARUL FALAH KEMANG INDAH</h1><p>Ujian Berbasis Komputer • SMP & SMA</p></div></div></header>
+<main>
+<section id="home" class="home-shell">
+  <div class="home-hero">
+    <div class="hero-copy">
+      <span class="eyebrow">SISTEM UJIAN DIGITAL</span>
+      <h2>CBT Darul Falah<br><span>Kemang Indah</span></h2>
+      <p>Selamat datang. Isi identitas dengan benar untuk melihat ujian yang tersedia.</p>
+      <div class="hero-tags"><span>● SMP &amp; SMA</span><span>● Aman &amp; mudah digunakan</span></div>
+    </div>
+    <div class="hero-mark" aria-hidden="true"><div class="mark-circle"><span>DF</span></div><small>LEARNING<br>ASSESSMENT</small></div>
+  </div>
+  <div class="panel identity-panel">
+    <div class="section-heading">
+      <div class="step-number">01</div>
+      <div><h2>Identitas Peserta</h2><p class="sub">Pastikan data sesuai dengan identitas sekolah.</p></div>
+    </div>
+    <div class="grid">
+      <div><label for="level">Jenjang pendidikan</label><select id="level"><option value="">Pilih jenjang</option><option>SMP</option><option>SMA</option></select></div>
+      <div><label for="kelas">Tingkat kelas</label><select id="kelas"><option value="">Pilih kelas</option></select></div>
+      <div><label for="nama">Nama lengkap siswa</label><input id="nama" maxlength="80" placeholder="Masukkan nama lengkap"></div>
+      <div><label for="rombel">Rombel <span class="field-hint">SMP: wajib A, B, atau C</span></label><input id="rombel" maxlength="1" placeholder="Contoh: A" style="text-transform:uppercase" autocomplete="off"></div>
+    </div>
+    <div class="home-actions">
+      <button class="primary-action" onclick="loadExams()">Lihat Ujian Tersedia <span aria-hidden="true">→</span></button>
+      <button class="teacher-action" onclick="showAdminLogin()"><span aria-hidden="true">▣</span> Halaman Guru</button>
+    </div>
+    <div id="homeMsg"></div><div id="examList"></div>
+  </div>
+  <div class="home-footnote"><span>ⓘ</span> Gunakan data diri sendiri dan ikuti arahan pengawas selama ujian berlangsung.</div>
+</section>
+
+<section id="examPanel" class="panel hidden">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2 id="examTitle">Ujian</h2><p class="sub" id="examMeta"></p></div><div class="timer" id="timer">--:--</div></div>
+<div id="cameraPanel" class="notice" style="background:#f2f6fa;color:#244c70">
+  <b>Pemantauan wajah (opsional)</b>
+  <p style="margin:6px 0 12px">Jika perangkat memiliki kamera, izinkan akses untuk mendeteksi keberadaan wajah secara berkala. Sistem tidak merekam atau menyimpan foto/video. Jika kamera tidak tersedia atau tidak ingin mengaktifkannya, ujian tetap dapat dilanjutkan.</p>
+  <video id="cameraVideo" autoplay playsinline muted style="display:none;width:180px;max-width:100%;border-radius:12px;background:#111;margin:8px 0"></video>
+  <div id="cameraStatus" class="muted" aria-live="polite">Kamera belum diaktifkan.</div>
+  <div class="actions" style="margin-top:10px">
+    <button id="cameraStartBtn" type="button" onclick="startCameraMonitor()">Aktifkan Kamera</button>
+    <button id="cameraSkipBtn" type="button" class="secondary" onclick="skipCameraMonitor()">Lanjut tanpa kamera</button>
+  </div>
+</div>
+<div class="notice">Kerjakan dengan jujur. Jawaban tersimpan saat ujian dikirim. Jangan menutup halaman sebelum menekan tombol <b>Kirim Jawaban</b>.</div>
+<div id="questions"></div><div class="actions"><button id="submitBtn" onclick="submitNow()">Kirim Jawaban</button></div><div id="examMsg"></div>
+</section>
+
+<section id="adminLogin" class="panel hidden"><h2>Masuk Halaman Guru</h2><p class="sub">Masukkan PIN admin yang telah diatur oleh pengelola aplikasi.</p><div style="max-width:360px"><label>PIN Admin</label><input id="pin" type="password" autocomplete="current-password"></div><div class="actions"><button onclick="loginAdmin()">Masuk</button><button class="secondary" onclick="goHome()">Kembali</button></div><div id="loginMsg"></div></section>
+
+<section id="admin" class="panel hidden">
+<h2>Panel Pengelola Ujian</h2><p class="sub">Buat ujian, masukkan soal, atur kelas, jadwal, dan lihat rekap nilai.</p>
+<div class="tabs"><button class="active" onclick="adminTab('create',this)">Buat Ujian</button><button onclick="adminTab('manage',this)">Manajemen Ujian</button><button onclick="adminTab('questions',this)">Kelola Soal</button><button onclick="adminTab('results',this)">Hasil Ujian</button><button onclick="adminTab('activity',this)">Aktivitas &amp; Kamera</button></div>
+<div id="tab-create">
+<input id="eId" type="hidden">
+<div class="grid">
+<div><label>Nama ujian</label><input id="eTitle" placeholder="Contoh: Penilaian Akhir Semester"></div>
+<div><label>Mata pelajaran</label><input id="eSubject" placeholder="Contoh: IPA"></div>
+<div><label>Jenjang</label><select id="eLevel"><option>SMP</option><option>SMA</option></select></div>
+<div><label>Kelas</label><select id="eClass"></select></div>
+<div><label>Mulai (opsional)</label><input id="eStart" type="datetime-local"></div>
+<div><label>Selesai (opsional)</label><input id="eEnd" type="datetime-local"></div>
+<div><label>Durasi (menit)</label><input id="eDuration" type="number" min="1" value="60"></div>
+<div><label>Status</label><select id="eActive"><option value="true">Aktif</option><option value="false">Nonaktif</option></select></div>
+</div><div class="actions"><button onclick="saveExam()">Simpan Ujian</button></div><div id="examAdminMsg"></div><div id="adminExamList"></div>
+</div>
+<div id="tab-questions" class="hidden">
+<label>Pilih ujian</label><select id="qExam"></select>
+<div class="notice"><b>Impor soal sekaligus dari CSV</b><br>Gunakan CSV UTF-8 dengan kolom: pertanyaan, opsiA, opsiB, opsiC, opsiD, kunci, gambar, bobot. Kolom gambar dan bobot opsional; gambar dapat berupa data base64 atau URL HTTPS. Impor menggantikan soal lama pada ujian yang dipilih.</div>
+<div class="grid"><div><label>File soal (.csv)</label><input id="csvFile" type="file" accept=".csv,text/csv"></div><div style="align-self:end"><button class="secondary" onclick="downloadCsvTemplate()">Unduh template CSV</button></div></div>
+<div class="actions"><button class="secondary" onclick="previewCsv()">Periksa File</button><button id="importCsvBtn" onclick="importCsv()" disabled>Impor Soal ke Ujian</button></div><div id="csvPreview"></div><div id="importMsg"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+<p class="muted">Atau masukkan soal satu per satu secara manual. Kunci disimpan di server dan tidak dikirim ke perangkat siswa.</p>
+<div id="questionEditor"></div><div class="actions"><button class="secondary" onclick="addQuestion()">+ Tambah Soal</button><button onclick="saveQuestions()">Simpan Semua Soal</button></div><div id="questionMsg"></div>
+</div>
+<div id="tab-manage" class="hidden">
+  <p class="muted">Ubah durasi dan status ujian, atau hapus ujian yang tidak digunakan. Hasil ujian siswa tetap disimpan sebagai arsip.</p>
+  <div class="actions"><button class="secondary" onclick="refreshAdmin()">Muat Ulang Daftar Ujian</button></div>
+  <div id="manageExamTable"></div>
+</div>
+<div id="tab-results" class="hidden">
+  <div class="actions">
+    <button class="secondary" onclick="refreshAdmin()">Muat Ulang Hasil</button>
+    <select id="exportGrade" aria-label="Pilih tingkat kelas untuk ekspor">
+      <option value="VII">SMP VII</option><option value="VIII">SMP VIII</option><option value="IX">SMP IX</option>
+    </select>
+    <button onclick="exportResults()">Unduh Rekap Excel</button>
+  </div>
+  <p class="muted">File rekap berisi tab terpisah untuk rombel A, B, dan C pada tingkat yang dipilih.</p>
+  <div id="exportMsg"></div>
+  <div id="resultsTable"></div>
+</div>
+<div id="tab-activity" class="hidden">
+  <div class="actions"><button class="secondary" onclick="refreshAdmin()">Muat Ulang Aktivitas</button></div>
+  <p class="muted">Catatan aktivitas peserta, termasuk status kamera dan deteksi wajah. Sistem hanya menyimpan peristiwa dan waktu, bukan foto atau video.</p>
+  <div id="activityTable"></div>
+</div>
+</section>
+<section id="done" class="panel hidden"><h2>Ujian Berhasil Dikirim</h2><p class="sub">Jawaban telah direkam. Berikut hasil Anda.</p><div id="score" style="font-size:48px;font-weight:850;color:#16845b"></div><p id="scoreMeta"></p><div class="notice">Kunci jawaban dan pembahasan tidak ditampilkan. Silakan serahkan perangkat kepada siswa berikutnya.</div><button onclick="resetForNext()">Selesai – Siswa Berikutnya</button></section>
+</main><footer>CBT Darul Falah Kemang Indah • Gunakan perangkat sesuai arahan pengawas</footer>
+<script>
+let student={}, current=null, timerHandle=null, secondsLeft=0, adminPin='', examsCache=[];
+let cameraStream=null, faceDetector=null, cameraPollHandle=null, cameraBusy=false, cameraMode='pending', lastCameraEvent='';
+const $=id=>document.getElementById(id);
+// Komunikasi dengan Google Apps Script melalui iframe bridge.
+const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwF5mIIvsUkn19laS7V5eFEpSK9do8PMQhm-9t-FY9RCgUSUpDmlmRWrahEAMP61e7lEg/exec';
+const CBT_PARENT_ORIGIN = 'https://cbtdarulfalah.github.io';
+const bridgePending = new Map();
+let bridgeFrame = null;
+let bridgeReady = false;
+let bridgeQueue = [];
+let bridgeCounter = 0;
+function initGasBridge(){
+ if(bridgeFrame)return;
+ bridgeFrame=document.createElement('iframe');
+ bridgeFrame.id='gasBridgeFrame';
+ bridgeFrame.title='Koneksi aman CBT';
+ bridgeFrame.setAttribute('aria-hidden','true');
+ bridgeFrame.style.cssText='position:absolute;width:1px;height:1px;left:-9999px;border:0;';
+ bridgeFrame.src=GAS_WEB_APP_URL+'?bridge=1';
+ bridgeFrame.addEventListener('load',()=>{ /* READY dikirim oleh Bridge.html setelah siap */ });
+ document.body.appendChild(bridgeFrame);
+}
+window.addEventListener('message',function(event){
+ if(!bridgeFrame || event.source!==bridgeFrame.contentWindow || event.origin===CBT_PARENT_ORIGIN)return;
+ const data=event.data||{};
+ if(data.type==='CBT_BRIDGE_READY'){
+  bridgeReady=true;
+  const queued=bridgeQueue;bridgeQueue=[];queued.forEach(sendBridgeCall);
+  return;
+ }
+ if(data.type==='CBT_RESULT' && bridgePending.has(data.id)){
+  const pending=bridgePending.get(data.id);bridgePending.delete(data.id);clearTimeout(pending.timeout);
+  if(data.ok)pending.resolve(data.result);else pending.reject(new Error(data.error||'Permintaan ke server gagal.'));
+ }
+});
+function sendBridgeCall(item){
+ if(!bridgeFrame || !bridgeFrame.contentWindow){bridgeQueue.push(item);return;}
+ bridgeFrame.contentWindow.postMessage({type:'CBT_CALL',id:item.id,fn:item.fn,args:item.args},'*');
+}
+function call(fn,...args){
+ return new Promise((resolve,reject)=>{
+  if(!bridgeFrame)initGasBridge();
+  const id='cbt_'+Date.now()+'_'+(++bridgeCounter);
+  const item={id,fn,args,resolve,reject,timeout:setTimeout(()=>{bridgePending.delete(id);reject(new Error('Koneksi ke server CBT belum merespons. Periksa deployment Apps Script dan muat ulang halaman.'));},30000)};
+  bridgePending.set(id,item);
+  if(bridgeReady)sendBridgeCall(item);else bridgeQueue.push(item);
+ });
+}
+initGasBridge();
+function msg(id,text,err=false){$(id).innerHTML='<div class="notice '+(err?'error':'success')+'">'+esc(text)+'</div>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(id){['home','examPanel','adminLogin','admin','done'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function goHome(){show('home')}
+function fillClasses(level,select){let vals=level==='SMP'?['VII','VIII','IX']:['X','XI','XII'];select.innerHTML='<option value="">Pilih kelas</option>'+vals.map(v=>`<option value="${v}">${v}</option>`).join('')}
+$('level').onchange=()=>fillClasses($('level').value,$('kelas'));
+$('eLevel').onchange=()=>fillClasses($('eLevel').value,$('eClass'));
+fillClasses('SMP',$('eClass'));
+async function loadExams(){
+ student={nama:$('nama').value.trim(),jenjang:$('level').value,kelas:$('kelas').value,rombel:$('rombel').value.trim().toUpperCase()};
+ if(!student.nama||!student.jenjang||!student.kelas){msg('homeMsg','Lengkapi jenjang, kelas, dan nama lengkap.',true);return}
+ if(student.jenjang==='SMP'&&!['A','B','C'].includes(student.rombel)){msg('homeMsg','Rombel wajib diisi A, B, atau C. Siswa tidak dapat melanjutkan jika rombel kosong.',true);return}
+ try{let list=await call('getAvailableExams',student);$('homeMsg').innerHTML='';$('examList').innerHTML=list.length?'<h3>Ujian tersedia</h3>'+list.map(e=>`<div class="exam"><div><strong>${esc(e.judul)}</strong><span class="muted">${esc(e.mapel)} • ${e.durasiMenit} menit • ${e.jenjang} ${e.kelas}</span></div><button onclick="beginExam('${e.examId}')">Mulai Ujian</button></div>`).join(''):'<div class="notice">Belum ada ujian aktif untuk kelas ini, atau ujian sudah pernah diikuti dengan nama tersebut.</div>'}catch(e){msg('homeMsg',e.message,true)}
+}
+async function beginExam(id){
+ try{current=await call('startExam',student,id);current.answers={};show('examPanel');$('examTitle').textContent=current.exam.judul;$('examMeta').textContent=student.nama+' • '+student.jenjang+' '+student.kelas+(student.rombel?' / '+student.rombel:'')+' • '+current.exam.mapel;
+ $('questions').innerHTML=current.questions.map((q,i)=>`<div class="question"><div class="qtitle">${i+1}. ${esc(q.pertanyaan)}</div>${q.imageUrl?`<img class="question-image" src="${esc(q.imageUrl)}" alt="Ilustrasi soal ${i+1}">`:''}${q.opsi.map((o,j)=>`<label class="option"><input type="radio" name="q${q.nomor}" value="${'ABCD'[j]}" onchange="current.answers['${q.nomor}']=this.value"><span><b>${'ABCD'[j]}.</b> ${esc(o)}</span></label>`).join('')}</div>`).join('');
+ secondsLeft=current.exam.durasiMenit*60;updateTimer();timerHandle=setInterval(()=>{secondsLeft--;updateTimer();if(secondsLeft<=0){clearInterval(timerHandle);submitNow(true)}},1000);
+ document.addEventListener('visibilitychange',visibilityLog);window.addEventListener('blur',blurLog);window.addEventListener('pagehide',pagehideLog);
+ resetCameraPanel();
+ }catch(e){show('home');msg('homeMsg',e.message,true)}
+}
+function resetCameraPanel(){
+ stopCameraStream();cameraMode='pending';lastCameraEvent='';
+ $('cameraVideo').style.display='none';$('cameraStatus').textContent='Kamera belum diaktifkan.';
+ $('cameraStartBtn').disabled=false;$('cameraStartBtn').textContent='Aktifkan Kamera';$('cameraSkipBtn').disabled=false;
+}
+function logCameraEvent(eventName, detail){
+ if(!current||lastCameraEvent===eventName)return;
+ lastCameraEvent=eventName;call('recordActivity',current.token,eventName,detail).catch(()=>{});
+}
+function setCameraStatus(text,isError=false){const el=$('cameraStatus');el.textContent=text;el.style.color=isError?'#9e3038':'#526579';}
+async function createFaceDetector(){
+ if(faceDetector)return faceDetector;
+ if(!window.createCbtFaceDetector)throw new Error('Modul deteksi wajah belum termuat.');
+ faceDetector=await window.createCbtFaceDetector();return faceDetector;
+}
+async function startCameraMonitor(){
+ if(!current)return;$('cameraStartBtn').disabled=true;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  cameraMode='unavailable';setCameraStatus('Browser/perangkat tidak menyediakan akses kamera. Ujian tetap berjalan tanpa kamera.',true);
+  logCameraEvent('camera_unavailable','Akses kamera tidak didukung browser/perangkat');$('cameraSkipBtn').disabled=true;return;
+ }
+ try{
+  setCameraStatus('Meminta izin kamera…');
+  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
+  if(!current||cameraMode==='skipped'){stopCameraStream();return;}
+  const video=$('cameraVideo');video.srcObject=cameraStream;video.style.display='block';
+  await new Promise((resolve,reject)=>{video.onloadedmetadata=resolve;video.onerror=()=>reject(new Error('Video kamera tidak dapat dibuka.'));});
+  await video.play();setCameraStatus('Kamera aktif. Menyiapkan deteksi wajah…');await createFaceDetector();
+  cameraMode='active';lastCameraEvent='';logCameraEvent('camera_started','Kamera aktif; pemantauan keberadaan wajah dimulai');
+  $('cameraStartBtn').textContent='Kamera Aktif';$('cameraSkipBtn').disabled=true;
+  setCameraStatus('Kamera aktif. Wajah diperiksa setiap 5 detik. Tidak ada foto atau video yang disimpan.');
+  if(cameraPollHandle)clearInterval(cameraPollHandle);checkFacePresence();cameraPollHandle=setInterval(checkFacePresence,5000);
+ }catch(err){
+  stopCameraStream();cameraMode='failed';
+  const reason=err&&err.name==='NotAllowedError'?'Izin kamera ditolak atau diblokir.':err&&err.name==='NotFoundError'?'Kamera tidak ditemukan pada perangkat.':(err.message||'Kamera tidak dapat diaktifkan.');
+  setCameraStatus(reason+' Ujian tetap dapat dilanjutkan tanpa kamera.',true);lastCameraEvent='';logCameraEvent('camera_unavailable',reason);
+  $('cameraStartBtn').disabled=false;$('cameraSkipBtn').disabled=false;
+ }
+}
+async function checkFacePresence(){
+ if(!current||cameraMode!=='active'||cameraBusy)return;
+ const video=$('cameraVideo');if(!video||video.readyState<2||!faceDetector)return;cameraBusy=true;
+ try{
+  const result=faceDetector.detectForVideo(video,performance.now());
+  const found=!!(result&&result.detections&&result.detections.length);
+  const eventName=found?'face_detected':'face_not_detected';
+  if(lastCameraEvent!==eventName){lastCameraEvent='';logCameraEvent(eventName,found?'Wajah terdeteksi di area kamera':'Wajah tidak terdeteksi pada pemeriksaan kamera');}
+  setCameraStatus(found?'Wajah terdeteksi. Pemantauan berjalan.':'Wajah tidak terdeteksi pada pemeriksaan terakhir. Ini hanya catatan, bukan pelanggaran otomatis.',!found);
+ }catch(err){setCameraStatus('Deteksi wajah mengalami kendala. Ujian tetap berjalan.',true);}
+ finally{cameraBusy=false;}
+}
+function skipCameraMonitor(){
+ if(!current)return;stopCameraStream();cameraMode='skipped';$('cameraStartBtn').disabled=true;$('cameraSkipBtn').disabled=true;
+ setCameraStatus('Peserta melanjutkan ujian tanpa kamera.');lastCameraEvent='';logCameraEvent('camera_skipped','Peserta memilih melanjutkan tanpa kamera');
+}
+function stopCameraStream(){
+ if(cameraPollHandle){clearInterval(cameraPollHandle);cameraPollHandle=null;}
+ if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
+ const video=$('cameraVideo');if(video){video.pause();video.srcObject=null;video.style.display='none';}
+}
+function updateTimer(){let m=Math.floor(Math.max(0,secondsLeft)/60),s=Math.max(0,secondsLeft)%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(secondsLeft<=300)$('timer').style.background='#fff0f0'}
+function visibilityLog(){if(document.hidden&&current)call('recordActivity',current.token,'visibility_hidden','Halaman tidak terlihat').catch(()=>{})}
+function blurLog(){if(current)call('recordActivity',current.token,'window_blur','Jendela kehilangan fokus').catch(()=>{})}
+function pagehideLog(){if(current)call('recordActivity',current.token,'pagehide','Halaman ditinggalkan atau dimuat ulang').catch(()=>{})}
+async function submitNow(auto=false){
+ if(!current)return;if(!auto&&!confirm('Kirim jawaban sekarang? Setelah dikirim, ujian tidak dapat diulang.'))return;
+ $('submitBtn').disabled=true;try{let r=await call('submitExam',current.token,current.answers);clearInterval(timerHandle);stopCameraStream();current=null;show('done');$('score').textContent=r.nilai;$('scoreMeta').textContent=`${r.terjawab} dari ${r.jumlahSoal} soal terjawab.`;removeEventListeners()}catch(e){msg('examMsg',e.message,true);$('submitBtn').disabled=false}
+}
+function removeEventListeners(){document.removeEventListener('visibilitychange',visibilityLog);window.removeEventListener('blur',blurLog);window.removeEventListener('pagehide',pagehideLog)}
+function resetForNext(){stopCameraStream();$('nama').value='';$('rombel').value='';$('examList').innerHTML='';$('homeMsg').innerHTML='';$('submitBtn').disabled=false;show('home')}
+function showAdminLogin(){show('adminLogin')}
+async function loginAdmin(){try{adminPin=$('pin').value;await call('adminLogin',adminPin);show('admin');await refreshAdmin()}catch(e){msg('loginMsg',e.message,true)}}
+function adminTab(tab,btn){['create','manage','questions','results','activity'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==tab));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+async function refreshAdmin(){try{
+  let d=await call('adminList',adminPin);examsCache=d.exams;
+  $('adminExamList').innerHTML='<h3>Daftar ujian</h3>'+ (d.exams.length?'<div class="tablewrap"><table><tr><th>Ujian</th><th>Kelas</th><th>Durasi</th><th>Status</th><th>Aksi</th></tr>'+d.exams.map(e=>`<tr><td>${esc(e.judul)}<br><small>${esc(e.mapel)}</small></td><td>${e.jenjang} ${e.kelas}</td><td>${e.durasiMenit} menit</td><td>${String(e.aktif)==='true'?'Aktif':'Nonaktif'}</td><td><button class="secondary" onclick="selectExam('${e.examId}')">Kelola soal</button></td></tr>`).join('')+'</table></div>':'<p class="muted">Belum ada ujian.</p>');
+  $('manageExamTable').innerHTML=d.exams.length?'<div class="tablewrap"><table><tr><th>Nama ujian</th><th>Kelas</th><th>Durasi</th><th>Status</th><th>Aksi</th></tr>'+d.exams.map(e=>`<tr><td><b>${esc(e.judul)}</b><br><small>${esc(e.mapel)}</small></td><td>${e.jenjang} ${e.kelas}</td><td>${Number(e.durasiMenit)||60} menit</td><td>${String(e.aktif)==='true'?'Aktif':'Nonaktif'}</td><td><div class="actions" style="margin:0"><button class="secondary" onclick="editExam('${e.examId}')">Edit</button><button class="danger" onclick="deleteExam('${e.examId}')">Hapus</button></div></td></tr>`).join('')+'</table></div>':'<p class="muted">Belum ada ujian untuk dikelola.</p>';
+  $('qExam').innerHTML=d.exams.map(e=>`<option value="${e.examId}">${esc(e.judul)} – ${e.jenjang} ${e.kelas}</option>`).join('');
+  $('resultsTable').innerHTML=d.results.length?'<div class="tablewrap"><table><tr><th>Waktu</th><th>Nama</th><th>Kelas / Rombel</th><th>Ujian</th><th>Benar</th><th>Nilai</th></tr>'+d.results.slice().reverse().map(r=>`<tr><td>${esc(r.waktu)}</td><td>${esc(r.nama)}</td><td>${r.jenjang} ${r.kelas}${r.rombel?' / '+esc(r.rombel):''}</td><td>${esc(r.ujian)}</td><td>${r.benar}/${r.jumlahSoal}</td><td><b>${r.nilai}</b></td></tr>`).join('')+'</table></div>':'<p class="muted">Belum ada hasil ujian.</p>';
+   $('activityTable').innerHTML=d.activities&&d.activities.length?'<div class="tablewrap"><table><tr><th>Waktu</th><th>Nama</th><th>Kelas/Rombel</th><th>Peristiwa</th><th>Detail</th></tr>'+d.activities.map(a=>`<tr><td>${esc(a.waktu)}</td><td>${esc(a.nama)}</td><td>${esc(a.jenjang)} ${esc(a.kelas)}${a.rombel?' / '+esc(a.rombel):''}</td><td><b>${esc(a.event)}</b></td><td>${esc(a.detail)}</td></tr>`).join('')+'</table></div>':'<p class="muted">Belum ada catatan aktivitas.</p>';
+  }catch(e){msg('examAdminMsg',e.message,true)}}
+
+async function exportResults(){
+  const grade=$('exportGrade').value;
+  $('exportMsg').innerHTML='';
+  try{
+    const file=await call('adminExportResults',adminPin,grade);
+    $('exportMsg').innerHTML='<div class="notice success">Rekap '+esc(grade)+' berhasil dibuat. <a href="'+esc(file.xlsxUrl)+'" target="_blank" rel="noopener">Unduh file Excel (.xlsx)</a> atau <a href="'+esc(file.url)+'" target="_blank" rel="noopener">buka Google Sheets</a>.</div>';
+  }catch(e){$('exportMsg').innerHTML='<div class="notice error">'+esc(e.message)+'</div>'}
+}
+
+function editExam(id){
+  const e=examsCache.find(x=>String(x.examId)===String(id));if(!e){msg('examAdminMsg','Data ujian tidak ditemukan.',true);return}
+  $('eId').value=e.examId;$('eTitle').value=e.judul;$('eSubject').value=e.mapel;
+  $('eLevel').value=e.jenjang;fillClasses(e.jenjang,$('eClass'));const legacyClass=({'7A':'VII','7B':'VII','8A':'VIII','8B':'VIII'})[e.kelas]||e.kelas;$('eClass').value=legacyClass;
+  $('eDuration').value=Number(e.durasiMenit)||60;$('eActive').value=String(e.aktif)==='true'?'true':'false';
+  $('eStart').value=e.tanggalMulai?toLocalInput(e.tanggalMulai):'';
+  $('eEnd').value=e.tanggalSelesai?toLocalInput(e.tanggalSelesai):'';
+  $('examAdminMsg').innerHTML='';adminTab('create',document.querySelectorAll('.tabs button')[0]);
+  $('eTitle').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function toLocalInput(v){
+  const d=new Date(v);if(isNaN(d.getTime()))return '';
+  const pad=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+}
+async function deleteExam(id){
+  const e=examsCache.find(x=>String(x.examId)===String(id));if(!e)return;
+  const ok=confirm('Hapus ujian "'+e.judul+'" untuk kelas '+e.jenjang+' '+e.kelas+' beserta seluruh soalnya? Hasil ujian siswa TIDAK akan dihapus. Tindakan ini tidak dapat dibatalkan.');
+  if(!ok)return;
+  try{await call('adminDeleteExam',adminPin,id);msg('examAdminMsg','Ujian dan soal terkait berhasil dihapus. Arsip hasil ujian tetap tersimpan.');await refreshAdmin();}
+  catch(err){msg('examAdminMsg',err.message,true)}
+}
+function clearExamForm(){$('eId').value='';$('eTitle').value='';$('eSubject').value='';$('eStart').value='';$('eEnd').value='';$('eDuration').value=60;$('eActive').value='true';$('examAdminMsg').innerHTML=''}
+async function saveExam(){let d={examId:$('eId').value||'',judul:$('eTitle').value,mapel:$('eSubject').value,jenjang:$('eLevel').value,kelas:$('eClass').value,tanggalMulai:$('eStart').value?new Date($('eStart').value).toISOString():'',tanggalSelesai:$('eEnd').value?new Date($('eEnd').value).toISOString():'',durasiMenit:$('eDuration').value,aktif:$('eActive').value==='true'};try{const editing=!!d.examId;await call('adminSaveExam',adminPin,d);msg('examAdminMsg',editing?'Perubahan ujian berhasil disimpan.':'Ujian berhasil disimpan. Selanjutnya masukkan soal.');clearExamForm();await refreshAdmin()}catch(e){msg('examAdminMsg',e.message,true)}}
+function selectExam(id){$('qExam').value=id;adminTab('questions',document.querySelectorAll('.tabs button')[2]);$('questionEditor').innerHTML='';addQuestion()}
+function addQuestion(){let n=$('questionEditor').children.length+1;let div=document.createElement('div');div.className='panel';div.style.boxShadow='none';div.innerHTML=`<h3>Soal ${n}</h3><label>Pertanyaan</label><textarea class="qtext" rows="2"></textarea><div class="grid">${['A','B','C','D'].map(x=>`<div><label>Opsi ${x}</label><input class="opt${x}"></div>`).join('')}</div><label style="margin-top:12px">Kunci jawaban</label><select class="key"><option>A</option><option>B</option><option>C</option><option>D</option></select>`;$('questionEditor').appendChild(div)}
+async function saveQuestions(){let id=$('qExam').value;if(!id){msg('questionMsg','Buat dan pilih ujian terlebih dahulu.',true);return}let qs=[...$('questionEditor').children].map(d=>({pertanyaan:d.querySelector('.qtext').value,opsi:['A','B','C','D'].map(x=>d.querySelector('.opt'+x).value),kunci:d.querySelector('.key').value}));try{let r=await call('adminSaveQuestions',adminPin,id,qs);msg('questionMsg',r.count+' soal berhasil disimpan.')}catch(e){msg('questionMsg',e.message,true)}}
+
+let importedQuestions=[];
+function downloadCsvTemplate(){
+ const csv='pertanyaan,opsiA,opsiB,opsiC,opsiD,kunci,gambar,bobot\n"Apa fungsi utama paru-paru?","Memompa darah","Menyaring makanan","Pertukaran gas","Mengatur suhu","C","","1"\n';
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Template_Impor_Soal_CBT.csv';a.click();URL.revokeObjectURL(a.href);
+}
+function parseCsvText(text){
+ const rows=[];let row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];
+  if(c==='"'&&quoted&&n==='"'){field+='"';i++;}
+  else if(c==='"'){quoted=!quoted;}
+  else if((c===','||c===';'||c==='\t')&&!quoted){row.push(field);field='';}
+  else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&n==='\n')i++;row.push(field);if(row.some(x=>x.trim()))rows.push(row);row=[];field='';}
+  else field+=c;
+ }
+ row.push(field);if(row.some(x=>x.trim()))rows.push(row);
+ if(!rows.length)throw new Error('File CSV kosong.');
+ let start=0;const first=rows[0].map(x=>x.trim().toLowerCase().replace(/^\ufeff/,''));
+ if(first.includes('pertanyaan')||first.includes('soal'))start=1;
+ const out=rows.slice(start).map((r,i)=>{
+  if(r.length<6)throw new Error('Baris '+(i+start+1)+' harus memiliki minimal 6 kolom: pertanyaan, opsiA, opsiB, opsiC, opsiD, kunci.');
+  return {pertanyaan:r[0].trim(),opsi:r.slice(1,5).map(x=>x.trim()),kunci:r[5].trim().toUpperCase(),imageUrl:(r[6]||'').trim(),bobot:(r[7]||'1').trim()};
+ });
+ if(!out.length)throw new Error('Tidak ada baris soal setelah judul kolom.');
+ return out;
+}
+async function previewCsv(){
+ const f=$('csvFile').files[0];if(!f){msg('csvPreview','Pilih file CSV terlebih dahulu.',true);return}
+ try{const text=await f.text();importedQuestions=parseCsvText(text);if(importedQuestions.length>200)throw new Error('Maksimal 200 soal per sekali impor.');
+  const invalid=importedQuestions.findIndex(q=>!q.pertanyaan||q.opsi.some(x=>!x)||!['A','B','C','D'].includes(q.kunci));
+  if(invalid>=0)throw new Error('Soal/baris '+(invalid+1)+' belum lengkap atau kunci bukan A/B/C/D.');
+  $('csvPreview').innerHTML='<div class="notice success">File terbaca: <b>'+importedQuestions.length+' soal</b> termasuk <b>'+importedQuestions.filter(q=>q.imageUrl).length+' gambar</b>. Contoh soal pertama: '+esc(importedQuestions[0].pertanyaan)+'<br>Silakan klik Impor Soal ke Ujian jika sudah benar.</div>';
+  $('importCsvBtn').disabled=false;
+ }catch(e){importedQuestions=[];$('importCsvBtn').disabled=true;msg('csvPreview',e.message,true)}
+}
+async function importCsv(){
+ const examId=$('qExam').value;if(!examId){msg('importMsg','Pilih ujian terlebih dahulu.',true);return}
+ if(!importedQuestions.length){msg('importMsg','Periksa file CSV terlebih dahulu.',true);return}
+ if(!confirm('Impor '+importedQuestions.length+' soal? Semua soal lama pada ujian yang dipilih akan diganti.'))return;
+ $('importCsvBtn').disabled=true;
+ try{const r=await call('adminImportQuestions',adminPin,examId,importedQuestions);msg('importMsg',r.count+' soal berhasil diimpor, termasuk '+r.imageCount+' soal bergambar.');$('questionEditor').innerHTML='';}
+ catch(e){msg('importMsg',e.message,true);$('importCsvBtn').disabled=false}
+}
+
+</script>
+<script type="module">
+import { FaceDetector, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+window.createCbtFaceDetector = async function(){
+ const vision=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+ return await FaceDetector.createFromOptions(vision,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite',delegate:'CPU'},runningMode:'VIDEO',minDetectionConfidence:0.55});
+};
+</script>
+</body></html>
